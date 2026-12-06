@@ -93,7 +93,13 @@
 
 <script>
 (function(){
-  var API = "/api/tailor"; // same-origin when served together; override below for split hosting
+  // Same-origin when the API and pages are hosted together (Render).
+  // On static-only hosting (GitHub Pages) there is no backend, so we point at
+  // the live API and let the catch branch explain the CORS limitation.
+  var API = "/api/tailor";
+  if (location.hostname.indexOf("github.io") !== -1) {
+    API = "https://rolefit-8vku.onrender.com/api/tailor";
+  }
   // If API is on a different origin/port, set it here, e.g.:
   // API = "https://api.rolefit.app/api/tailor";
 
@@ -208,7 +214,14 @@
       panel.className = "result-panel show";
       panel.scrollIntoView({behavior:"smooth", block:"start"});
     } catch(e){
-      err.textContent = "Could not reach the server: " + e.message;
+      var onStatic = location.hostname.indexOf("github.io") !== -1;
+      if (onStatic) {
+        err.innerHTML = "The live trial runs on our app server. " +
+          '<a href="https://rolefit-8vku.onrender.com/app.html" style="text-decoration:underline">Open the trial there →</a>' +
+          "<br><span style='font-size:12px'>First load may take ~30s while the free server wakes up.</span>";
+      } else {
+        err.textContent = "Could not reach the server. Please try again in a moment.";
+      }
       err.className = "error-note show";
     } finally {
       btn.disabled = false;
