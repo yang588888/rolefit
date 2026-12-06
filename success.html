@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment successful 鈥?RoleFit</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .success-wrap{max-width:620px;margin:0 auto;padding:80px 24px 100px;text-align:center}
+  .check{width:72px;height:72px;border-radius:50%;background:#eafaf4;color:#00875f;font-size:38px;line-height:72px;margin:0 auto 26px;font-weight:700}
+  .success-wrap h1{font-size:34px;margin-bottom:12px}
+  .success-wrap p{color:var(--muted);margin-bottom:24px}
+  .key-box{background:#f7f8fa;border:1px solid var(--line);border-radius:12px;padding:22px;margin:26px 0}
+  .key-label{font-size:11px;font-weight:800;letter-spacing:.1em;color:#9aa2b1;margin-bottom:10px}
+  .key-value{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;font-weight:700;letter-spacing:.04em;word-break:break-all;color:var(--ink)}
+  .copy-key{margin-top:14px}
+  .steps{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:26px}
+  .steps h3{font-size:16px;margin-bottom:14px}
+  .steps ol{margin-left:20px;color:#2a2f38;font-size:14px;line-height:1.9}
+  .note{font-size:12.5px;color:#8b93a1;margin-top:20px}
+  .muted-box{background:#fff8e6;border:1px solid #ffe08a;color:#7a5b00;border-radius:10px;padding:14px 18px;font-size:13px;text-align:left;margin-top:22px}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="logo" href="/">RoleFit<span class="logo-dot">.</span></a></div></header>
+
+<main class="success-wrap">
+  <div class="check">鉁?/div>
+  <h1>You're in.</h1>
+  <p>Your payment went through. Here's your license key 鈥?keep it somewhere safe.</p>
+
+  <div class="key-box">
+    <div class="key-label">YOUR LICENSE KEY</div>
+    <div class="key-value" id="licenseKey">鈥?/div>
+    <button class="btn btn-primary copy-key" id="copyKeyBtn">Copy license key</button>
+  </div>
+
+  <div class="steps">
+    <h3>How to use it</h3>
+    <ol>
+      <li>Open <a href="/app.html">the tailoring tool</a></li>
+      <li>Paste the license key into the "Have a license key?" field</li>
+      <li>Paste your resume and the job description</li>
+      <li>Click "Tailor my resume" 鈥?you have 10 customizations</li>
+    </ol>
+  </div>
+
+  <div class="muted-box" id="noKey" style="display:none">
+    We couldn't read your license key from the URL. Check your purchase email for the key starting with <strong>ROLE-</strong>, or contact <a href="mailto:hello@rolefit.app">hello@rolefit.app</a> with your order number.
+  </div>
+
+  <p class="note">Questions? Email <a href="mailto:hello@rolefit.app">hello@rolefit.app</a> 鈥?14-day refund, no hoops.</p>
+</main>
+
+<script>
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  // Dodo appends payment_id, status, email, and license_key (if the product issues keys).
+  // We also accept our own ?key= param for the ROLE-<order> scheme.
+  var key = params.get("license_key") || params.get("key") || params.get("payment_id") || "";
+  var el = document.getElementById("licenseKey");
+  var noKey = document.getElementById("noKey");
+
+  if (key) {
+    // Normalize: if it looks like a bare payment id, present it as ROLE-<id>
+    if (key.indexOf("ROLE-") !== 0 && /^(pay_|pdt_)/.test(key)) {
+      key = "ROLE-" + key.replace(/^(pay_|pdt_)/, "");
+    }
+    el.textContent = key;
+  } else {
+    el.textContent = "鈥?;
+    noKey.style.display = "block";
+  }
+
+  document.getElementById("copyKeyBtn").addEventListener("click", async function(){
+    try {
+      await navigator.clipboard.writeText(el.textContent);
+      this.textContent = "Copied!";
+      var btn = this;
+      setTimeout(function(){ btn.textContent = "Copy license key"; }, 2000);
+    } catch(e) {
+      alert("Copy failed 鈥?select the key manually.");
+    }
+  });
+})();
+</script>
+</body>
+</html>
