@@ -40,7 +40,7 @@ em{font-style:normal;color:var(--brand)}
 .hero .sub{margin:20px 0 22px;max-width:540px}
 .hero-checks{list-style:none;margin-bottom:26px}
 .hero-checks li{padding:6px 0 6px 28px;position:relative;font-size:15px;font-weight:500}
-.hero-checks li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+.hero-checks li:before{content:"鉁?;position:absolute;left:0;color:var(--accent);font-weight:800}
 .hero-cta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .micro{font-size:12.5px;color:#8b93a1;margin-top:14px}
 
@@ -88,7 +88,7 @@ h2{font-size:34px;font-weight:800;margin-bottom:14px}
 .price-note{text-align:center;color:var(--muted);font-size:13px;margin-bottom:22px}
 .price-features{list-style:none;margin-top:22px}
 .price-features li{padding:8px 0 8px 26px;position:relative;font-size:14px}
-.price-features li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+.price-features li:before{content:"鉁?;position:absolute;left:0;color:var(--accent);font-weight:800}
 .guarantee{text-align:center;font-size:12px;color:var(--muted);margin-top:18px}
 .pricing .micro a{color:var(--brand);text-decoration:underline}
 
@@ -98,7 +98,7 @@ h2{font-size:34px;font-weight:800;margin-bottom:14px}
 .faq-list summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
 .faq-list summary::-webkit-details-marker{display:none}
 .faq-list summary:after{content:"+";float:right;color:var(--brand);font-weight:800}
-.faq-list details[open] summary:after{content:"−"}
+.faq-list details[open] summary:after{content:"鈭?}
 .faq-list details p{color:var(--muted);margin-top:12px;font-size:14px}
 
 .final-cta{padding:76px 0;background:var(--ink);color:#fff;text-align:center}
@@ -116,3 +116,13 @@ h2{font-size:34px;font-weight:800;margin-bottom:14px}
   .pain-grid,.steps{grid-template-columns:1fr}
   .site-header nav a:not(.btn){display:none}
 }
+
+/* --- waitlist form --- */
+.waitlist-form{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+.waitlist-form input{border:1px solid var(--line);border-radius:10px;padding:13px 16px;font:inherit;font-size:15px;text-align:center}
+.waitlist-form input:focus{outline:2px solid var(--brand);border-color:transparent}
+.waitlist-msg{font-size:13.5px;font-weight:600;min-height:20px;margin:6px 0 2px;text-align:center}
+.waitlist-msg.ok{color:var(--accent)}
+.waitlist-msg.err{color:#e03b3b}
+.waitlist-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0 4px}
+.waitlist-note strong{color:var(--brand)}
