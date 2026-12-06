@@ -1,5 +1,5 @@
 """
-RoleFit HTTP API 鈥?standard library only.
+RoleFit HTTP API — standard library only.
 
 POST /api/tailor  {"resume": "...", "jd": "..."} -> {"tailored":..., "keywords":..., "match_score":...}
 GET  /health      -> {"status":"ok"}
@@ -24,7 +24,7 @@ from waitlist import WaitlistStore
 STATIC_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 MAX_LEN = 20000
-# Free tier: 5 tailors/hour per IP 鈥?enough to try, costly to abuse.
+# Free tier: 5 tailors/hour per IP — enough to try, costly to abuse.
 _API_LIMITER = RateLimiter(
     max_calls=int(os.environ.get("RATE_LIMIT", "5")),
     window_seconds=3600,
@@ -113,7 +113,7 @@ class RoleFitHandler(SimpleHTTPRequestHandler):
         if self.path == "/health":
             self._send(200, {"status": "ok"})
         elif self.path == "/api/waitlist/count":
-            # Public counter 鈥?useful social proof once it climbs.
+            # Public counter — useful social proof once it climbs.
             self._send(200, {"count": _WAITLIST.count()})
         elif self.path.startswith("/api/"):
             self._send(404, {"error": "Not found"})
