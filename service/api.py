@@ -1,5 +1,5 @@
 """
-RoleFit HTTP API — standard library only.
+RoleFit HTTP API 鈥?standard library only.
 
 POST /api/tailor  {"resume": "...", "jd": "..."} -> {"tailored":..., "keywords":..., "match_score":...}
 GET  /health      -> {"status":"ok"}
@@ -18,18 +18,21 @@ from tailoring import TailorEngine
 from rate_limit import RateLimiter
 from license_store import LicenseStore
 from webhook import handle_webhook
+from waitlist import WaitlistStore
 
 # Static site lives one directory up; served same-origin so /api/tailor just works.
 STATIC_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 MAX_LEN = 20000
-# Free tier: 5 tailors/hour per IP — enough to try, costly to abuse.
+# Free tier: 5 tailors/hour per IP 鈥?enough to try, costly to abuse.
 _API_LIMITER = RateLimiter(
     max_calls=int(os.environ.get("RATE_LIMIT", "5")),
     window_seconds=3600,
 )
 # Paid licenses -> credit counts, persisted to disk.
 _LICENSES = LicenseStore(os.environ.get("LICENSE_DB", os.path.join(STATIC_DIR, ".licenses.json")))
+# Waitlist emails -> demand validation before paying for KYC.
+_WAITLIST = WaitlistStore(os.environ.get("WAITLIST_DB", os.path.join(STATIC_DIR, ".waitlist.json")))
 
 
 def handle_tailor(payload: dict, engine=None, llm=None, limiter=None, client_key=None, licenses=None):
@@ -109,6 +112,9 @@ class RoleFitHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/health":
             self._send(200, {"status": "ok"})
+        elif self.path == "/api/waitlist/count":
+            # Public counter 鈥?useful social proof once it climbs.
+            self._send(200, {"count": _WAITLIST.count()})
         elif self.path.startswith("/api/"):
             self._send(404, {"error": "Not found"})
         else:
@@ -116,7 +122,7 @@ class RoleFitHandler(SimpleHTTPRequestHandler):
             super().do_GET()
 
     def do_POST(self):
-        if self.path not in ("/api/tailor", "/api/license/issue", "/api/webhook"):
+        if self.path not in ("/api/tailor", "/api/license/issue", "/api/webhook", "/api/waitlist"):
             self._send(404, {"error": "Not found"})
             return
         try:
@@ -141,6 +147,15 @@ class RoleFitHandler(SimpleHTTPRequestHandler):
             payload = json.loads(raw)
         except (ValueError, json.JSONDecodeError):
             self._send(400, {"error": "Invalid JSON"})
+            return
+
+        if self.path == "/api/waitlist":
+            email = payload.get("email", "") if isinstance(payload, dict) else ""
+            source = payload.get("source", "landing") if isinstance(payload, dict) else "landing"
+            ok, message, is_new = _WAITLIST.add(email, source)
+            status = 200 if ok else 400
+            self._send(status, {"ok": ok, "message": message, "new": is_new,
+                                "count": _WAITLIST.count()})
             return
 
         if self.path == "/api/license/issue":
