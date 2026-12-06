@@ -1,8 +1,9 @@
-// RoleFit config — the single place to wire payment + demo.
+// RoleFit config 鈥?the single place to wire payment + demo.
 // Replace placeholders after the payment account is live (KYC approved).
 (function () {
   var CFG = {
-    checkoutUrl: "https://YOUR_STORE.lemonsqueezy.com/buy/YOUR_PRODUCT_ID",
+    // Live Dodo Payments checkout link (RoleFit Pro, $19 one-time, 10 tailors).
+    checkoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtV98VsPwmhsGKHzmIn4?quantity=1&redirect_url=https%3A%2F%2Frolefit-8vku.onrender.com%2Fsuccess.html",
     tryFreeUrl:  "/app.html",
     contactEmail: "hello@rolefit.app"
   };
