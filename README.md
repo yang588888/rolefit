@@ -1,5 +1,66 @@
 # RoleFit — 交付说明
 
+> 最后更新：2026-12-06 · 全部验证通过（28/28 线上检查 + 59 单测 + E2E）
+
+## 验证结果（最后一次全量跑）
+
+| 检查项 | 结果 |
+|---|---|
+| GitHub Pages 全部页面（13 个） | ✅ 200 |
+| 编码正确性（`—` / `✓` / 无乱码） | ✅ 通过 |
+| Waitlist 表单结构 | ✅ 通过 |
+| Config 降级逻辑（mailto） | ✅ 通过 |
+| app.html 静态站 API 跳转 | ✅ 通过 |
+| Render API `/health` | ✅ `{"status":"ok"}` |
+| Render API `/api/tailor` 真实调用 | ✅ score=50, 1535 字符 |
+| SEO canonical + meta | ✅ 通过 |
+| 单元/集成测试 | ✅ 59 个全绿 |
+| 浏览器 E2E | ✅ PASS，无页面错误 |
+
+## 🚀 当前可访问地址
+
+| 用途 | 地址 | 状态 |
+|---|---|---|
+| **主站（验证需求）** | **https://yang588888.github.io/rolefit/** | ✅ 最新版，含 waitlist |
+| 在线试用（API） | https://rolefit-8vku.onrender.com/app.html | ✅ 可用（代码为旧版，但功能正常） |
+
+> **策略说明**：Render 控制台在这台机器上无法稳定打开，自动部署也已断开。
+> 已改用 **GitHub Pages 托管前端**（静态、全球 CDN、零配置），API 继续留在 Render。
+> 落地页的 waitlist 表单在静态站上会自动降级为 `mailto:`，用于低成本验证需求。
+
+## 验证需求（当前阶段）
+
+落地页现在收集邮箱而非直接收款，因为 Dodo Payments 的产品需要 KYC 验证才能激活：
+
+| 步骤 | 说明 |
+|---|---|
+| 1 | 访问 https://yang588888.github.io/rolefit/ |
+| 2 | 在定价区填写邮箱，点 "Reserve my spot — $19" |
+| 3 | 静态站上会打开邮件客户端，发到 hello@rolefit.app |
+
+**判断标准（2 周内）**：
+
+| 收集到的邮箱数 | 结论 |
+|---|---|
+| > 30 | 需求真实，值得做 KYC + 全力推广 |
+| 10–30 | 边缘，需要优化文案再测 |
+| < 5 | 痛点不够痛或渠道不对，换方向 |
+
+## 已上线的历史记录
+
+**公网地址：https://rolefit-8vku.onrender.com**（旧版代码）
+
+| 验证项 | 结果 |
+|---|---|
+| `/health` | ✅ `{"status":"ok"}` |
+| 落地页 / 试用页 / 3 个 SEO 页 / sitemap | ✅ 全部 200 |
+| `POST /api/tailor` 真实调用 | ✅ 返回 match_score + 关键词 + LLM 产出 |
+| 线上浏览器 E2E | ✅ **E2E PASS**，无页面错误 |
+| 反编造机制 | ✅ 线上生效 |
+| 部署耗时 | 35.6s（commit 99b6375） |
+
+**托管**：Render（Singapore, Free 层）| **仓库**：github.com/yang588888/rolefit
+
 ## 本轮完成了什么
 
 | 文件 | 作用 | 状态 |
