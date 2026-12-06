@@ -61,7 +61,10 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: email, source: "landing" })
       })
-        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (!r.ok) throw new Error("api unavailable");
+          return r.json();
+        })
         .then(function (data) {
           if (data && data.ok) {
             msg.className = "waitlist-msg ok";
@@ -71,17 +74,22 @@
             form.style.display = "none";
             note.style.display = "none";
           } else {
-            msg.className = "waitlist-msg err";
-            msg.textContent = (data && data.message) || "Something went wrong.";
-            btn.disabled = false;
-            btn.textContent = "Reserve my spot — $19";
+            throw new Error("not ok");
           }
         })
         .catch(function () {
-          // API unreachable (e.g. cold start): fall back to email.
-          msg.className = "waitlist-msg err";
-          msg.innerHTML = 'Could not reach the server. Email us instead: ' +
-            '<a href="' + window.ROLEFIT_PRESELL_MAILTO + '">hello@rolefit.app</a>';
+          // Static hosting (GitHub Pages) has no backend — open the mail client instead.
+          var subject = encodeURIComponent("RoleFit early access — $9");
+          var body = encodeURIComponent(
+            "Hi, I'd like early access to RoleFit Pro at $9.\n\nMy email: " + email
+          );
+          msg.className = "waitlist-msg ok";
+          msg.innerHTML = 'Almost there — <a href="mailto:' + CFG.contactEmail +
+            '?subject=' + subject + '&body=' + body + '">click here to send us your email</a>, ' +
+            'or write to <strong>' + CFG.contactEmail + '</strong>.';
+          // Also auto-open the mail client as a convenience.
+          window.location.href = "mailto:" + CFG.contactEmail +
+            "?subject=" + subject + "&body=" + body;
           btn.disabled = false;
           btn.textContent = "Reserve my spot — $19";
         });
