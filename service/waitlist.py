@@ -1,5 +1,5 @@
 """
-Waitlist store 鈥?collects emails from people who want RoleFit Pro.
+Waitlist store — collects emails from people who want RoleFit Pro.
 
 Zero dependencies, file-backed. Used to validate demand before paying for KYC.
 """
