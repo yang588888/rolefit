@@ -1,0 +1,17 @@
+# Deploy to Render: connect your GitHub repo, Render reads this file automatically.
+# Free tier works for validating; use the $7 tier for always-on.
+services:
+  - type: web
+    name: rolefit
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd service && python api.py
+    envVars:
+      - key: DEEPSEEK_API_KEY
+        sync: false          # set this in the Render dashboard; never commit
+      - key: LEMONSQUEEZY_WEBHOOK_SECRET
+        sync: false          # webhook signing secret from Lemon Squeezy dashboard
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000

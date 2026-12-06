@@ -1,0 +1,20 @@
+# License credit database — contains customer keys, never commit
+.licenses*.json
+service/.licenses*.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Agent-browser scratch output
+_ab_*.txt
+
+# Local env / secrets
+.env
+.env.*
+*.secret
+
+# OS
+.DS_Store
+Thumbs.db
