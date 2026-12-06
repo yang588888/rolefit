@@ -1,4 +1,4 @@
-// RoleFit config 鈥?the single place to wire payment + demo.
+// RoleFit config — the single place to wire payment + demo.
 // Replace placeholders after the payment account is live (KYC approved).
 (function () {
   var CFG = {
@@ -67,14 +67,14 @@
             msg.className = "waitlist-msg ok";
             msg.textContent = data.new
               ? "You're on the list. We'll email you the moment it's live."
-              : "You're already on the list 鈥?we'll be in touch.";
+              : "You're already on the list — we'll be in touch.";
             form.style.display = "none";
             note.style.display = "none";
           } else {
             msg.className = "waitlist-msg err";
             msg.textContent = (data && data.message) || "Something went wrong.";
             btn.disabled = false;
-            btn.textContent = "Reserve my spot 鈥?$19";
+            btn.textContent = "Reserve my spot — $19";
           }
         })
         .catch(function () {
@@ -83,7 +83,7 @@
           msg.innerHTML = 'Could not reach the server. Email us instead: ' +
             '<a href="' + window.ROLEFIT_PRESELL_MAILTO + '">hello@rolefit.app</a>';
           btn.disabled = false;
-          btn.textContent = "Reserve my spot 鈥?$19";
+          btn.textContent = "Reserve my spot — $19";
         });
     });
   }
