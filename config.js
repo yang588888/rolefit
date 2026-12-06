@@ -37,4 +37,54 @@
   window.ROLEFIT_PRESELL_MAILTO =
     "mailto:" + CFG.contactEmail + "?subject=" +
     encodeURIComponent("I'll pay $19 for RoleFit");
+
+  // --- Waitlist form (demand validation before payment verification) ---
+  var form = document.getElementById("waitlistForm");
+  if (form) {
+    var emailEl = document.getElementById("waitlistEmail");
+    var btn = document.getElementById("waitlistBtn");
+    var msg = document.getElementById("waitlistMsg");
+    var note = document.getElementById("waitlistNote");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = (emailEl.value || "").trim();
+      if (!email) return;
+
+      btn.disabled = true;
+      btn.textContent = "Adding you...";
+      msg.className = "waitlist-msg";
+      msg.textContent = "";
+
+      fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, source: "landing" })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data && data.ok) {
+            msg.className = "waitlist-msg ok";
+            msg.textContent = data.new
+              ? "You're on the list. We'll email you the moment it's live."
+              : "You're already on the list 鈥?we'll be in touch.";
+            form.style.display = "none";
+            note.style.display = "none";
+          } else {
+            msg.className = "waitlist-msg err";
+            msg.textContent = (data && data.message) || "Something went wrong.";
+            btn.disabled = false;
+            btn.textContent = "Reserve my spot 鈥?$19";
+          }
+        })
+        .catch(function () {
+          // API unreachable (e.g. cold start): fall back to email.
+          msg.className = "waitlist-msg err";
+          msg.innerHTML = 'Could not reach the server. Email us instead: ' +
+            '<a href="' + window.ROLEFIT_PRESELL_MAILTO + '">hello@rolefit.app</a>';
+          btn.disabled = false;
+          btn.textContent = "Reserve my spot 鈥?$19";
+        });
+    });
+  }
 })();
