@@ -1,17 +1,19 @@
-# Deploy to Render: connect your GitHub repo, Render reads this file automatically.
-# Free tier works for validating; use the $7 tier for always-on.
+# Deploy to Render: connect the GitHub repo, Render reads this file automatically.
+# Free tier works for validating (sleeps when idle); Starter ($7/mo) stays always-on.
 services:
   - type: web
     name: rolefit
     runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
+    # api.py reads PORT from env (Render injects 10000) and binds 0.0.0.0.
     startCommand: cd service && python api.py
+    healthCheckPath: /health
     envVars:
       - key: DEEPSEEK_API_KEY
-        sync: false          # set this in the Render dashboard; never commit
+        sync: false          # set in the Render dashboard; never commit
       - key: LEMONSQUEEZY_WEBHOOK_SECRET
-        sync: false          # webhook signing secret from Lemon Squeezy dashboard
+        sync: false          # webhook signing secret from Lemon Squeezy
       - key: HOST
         value: 0.0.0.0
-      - key: PORT
-        value: 10000
+      # PORT is injected by Render 鈥?do not pin it.
