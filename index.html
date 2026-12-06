@@ -104,11 +104,20 @@
       <h2 class="center">One price. No subscription.</h2>
       <p class="center sub">A job search lasts a few months. You shouldn't pay forever.</p>
       <div class="price-card">
-        <div class="price-tag">MOST POPULAR</div>
+        <div class="price-tag">EARLY ACCESS</div>
         <h3>RoleFit Pro</h3>
         <div class="price">$19 <span>one-time</span></div>
         <p class="price-note">10 tailored resumes. Yours to keep.</p>
-        <a class="btn btn-primary btn-block" href="https://checkout.dodopayments.com/buy/pdt_0NtV98VsPwmhsGKHzmIn4?quantity=1&amp;redirect_url=https%3A%2F%2Frolefit-8vku.onrender.com%2Fsuccess.html" data-checkout>Get RoleFit 鈥?$19</a>
+
+        <form class="waitlist-form" id="waitlistForm">
+          <input type="email" id="waitlistEmail" placeholder="your@email.com" required autocomplete="email">
+          <button type="submit" class="btn btn-primary btn-block" id="waitlistBtn">Reserve my spot 鈥?$19</button>
+        </form>
+        <div class="waitlist-msg" id="waitlistMsg"></div>
+        <p class="waitlist-note" id="waitlistNote">
+          We're finishing payment verification. Drop your email and you'll be the first to get in 鈥?          plus <strong>$9 early-bird pricing</strong> instead of $19.
+        </p>
+
         <ul class="price-features">
           <li>10 resume tailors (any role, any company)</li>
           <li>Keyword match score on every result</li>
@@ -118,7 +127,7 @@
         </ul>
         <p class="guarantee">14-day refund if it doesn't help. Just email us.</p>
       </div>
-      <p class="center micro">Try before you buy 鈥?<a href="#" data-tryfree>generate a free first version</a>, no signup.</p>
+      <p class="center micro">Try it now 鈥?<a href="#" data-tryfree>generate a free first version</a>, no signup.</p>
     </div>
   </section>
 
