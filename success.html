@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Payment successful 鈥?RoleFit</title>
+<title>Payment successful — RoleFit</title>
 <link rel="stylesheet" href="styles.css">
 <style>
   .success-wrap{max-width:620px;margin:0 auto;padding:80px 24px 100px;text-align:center}
@@ -25,13 +25,13 @@
 <header class="site-header"><div class="container nav"><a class="logo" href="/">RoleFit<span class="logo-dot">.</span></a></div></header>
 
 <main class="success-wrap">
-  <div class="check">鉁?/div>
+  <div class="check">✓</div>
   <h1>You're in.</h1>
-  <p>Your payment went through. Here's your license key 鈥?keep it somewhere safe.</p>
+  <p>Your payment went through. Here's your license key — keep it somewhere safe.</p>
 
   <div class="key-box">
     <div class="key-label">YOUR LICENSE KEY</div>
-    <div class="key-value" id="licenseKey">鈥?/div>
+    <div class="key-value" id="licenseKey">—</div>
     <button class="btn btn-primary copy-key" id="copyKeyBtn">Copy license key</button>
   </div>
 
@@ -41,7 +41,7 @@
       <li>Open <a href="/app.html">the tailoring tool</a></li>
       <li>Paste the license key into the "Have a license key?" field</li>
       <li>Paste your resume and the job description</li>
-      <li>Click "Tailor my resume" 鈥?you have 10 customizations</li>
+      <li>Click "Tailor my resume" — you have 10 customizations</li>
     </ol>
   </div>
 
@@ -49,7 +49,7 @@
     We couldn't read your license key from the URL. Check your purchase email for the key starting with <strong>ROLE-</strong>, or contact <a href="mailto:hello@rolefit.app">hello@rolefit.app</a> with your order number.
   </div>
 
-  <p class="note">Questions? Email <a href="mailto:hello@rolefit.app">hello@rolefit.app</a> 鈥?14-day refund, no hoops.</p>
+  <p class="note">Questions? Email <a href="mailto:hello@rolefit.app">hello@rolefit.app</a> — 14-day refund, no hoops.</p>
 </main>
 
 <script>
@@ -68,7 +68,7 @@
     }
     el.textContent = key;
   } else {
-    el.textContent = "鈥?;
+    el.textContent = "—";
     noKey.style.display = "block";
   }
 
@@ -79,7 +79,7 @@
       var btn = this;
       setTimeout(function(){ btn.textContent = "Copy license key"; }, 2000);
     } catch(e) {
-      alert("Copy failed 鈥?select the key manually.");
+      alert("Copy failed — select the key manually.");
     }
   });
 })();
