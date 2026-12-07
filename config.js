@@ -8,6 +8,40 @@
     contactEmail: "hello@rolefit.app"
   };
 
+  // --- Traffic analytics (Abacus: free, no signup, CORS-enabled) ---
+  var STATS = {
+    base: "https://abacus.jasoncameron.dev",
+    ns: "rolefit-yang"
+  };
+
+  function track(metric) {
+    try {
+      fetch(STATS.base + "/hit/" + STATS.ns + "/" + metric, { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (metric === "unique-visits" && d && typeof d.value === "number") {
+            var el = document.getElementById("visitCount");
+            if (el && d.value >= 10) {
+              el.textContent = d.value + " job seekers have used RoleFit";
+              el.style.display = "block";
+            }
+          }
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
+  // Page view always counts; unique visitor only once per browser.
+  track("pageviews");
+  try {
+    if (!localStorage.getItem("rolefit_seen")) {
+      localStorage.setItem("rolefit_seen", "1");
+      track("unique-visits");
+    }
+  } catch (e) {
+    track("unique-visits");
+  }
+
   // Wire every checkout button to the real payment link.
   document.querySelectorAll("[data-checkout]").forEach(function (el) {
     el.addEventListener("click", function (e) {
@@ -55,6 +89,9 @@
       btn.textContent = "Adding you...";
       msg.className = "waitlist-msg";
       msg.textContent = "";
+
+      // Intent signal: someone actually typed an email and hit submit.
+      track("waitlist-intent");
 
       fetch("/api/waitlist", {
         method: "POST",
